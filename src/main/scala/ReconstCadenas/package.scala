@@ -5,11 +5,11 @@ package object ReconstCadenas{
 
 
     def reconstruirCadenaIngenuo(n:Int,o: Oraculo): Seq[Char]={
-        val vacua = Seq(Nil)
+        val vacia = Seq(Nil)
         
         def sigmaN(k:Int): Seq[Seq[Char]]={
      
-            if (k<=0) vacua
+            if (k<=0) vacia
             else for(x <- alfabeto; y <- sigmaN(k-1)) yield x+: y
             
         } 
@@ -24,7 +24,22 @@ package object ReconstCadenas{
     
 
     def reconstruirCadenaMejorado(n:Int,o: Oraculo): Seq[Char]={
+      val vacia = Seq(Nil)
+      def sigmaN(k: Int): Seq[Seq[Char]]={
+        if (k<=0) vacia
+        else {
+          for{
+            y<-sigmaN(k-1)
+            x<- alfabeto
+            candidato = x+:y
+            if o(candidato)
+          } yield candidato
+          
+        }
+        
+      }
 
+      
 
     }
 
