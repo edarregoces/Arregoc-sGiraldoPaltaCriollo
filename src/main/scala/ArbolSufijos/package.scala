@@ -65,7 +65,7 @@ def arbolDeSufijos(ss: Seq[Seq[Char]]): Trie = {
     // val sufijos = ss.flatMap(chain => (0 until chain.length).map(i => chain.drop(i)))
     val sufijos = for (chain <- ss; i <-(0 until chain.length)) yield chain.drop(i)
     sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)
-    
+
     }
     
 }
