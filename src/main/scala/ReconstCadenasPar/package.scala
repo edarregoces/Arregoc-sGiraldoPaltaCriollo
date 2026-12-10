@@ -66,4 +66,31 @@ package object ReconstCadenasPar {
 
     candidatas(n).headOption.getOrElse(Seq())
   }
+
+  def filtrarPar(umbral: Int)(SC: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] = {
+    def combinar(xs: Seq[Seq[Char]], previo: Seq[Seq[Char]]): Seq[Seq[Char]] =
+      if (xs.length > umbral) {
+        val (izq, der) = xs.splitAt(xs.length / 2)
+        val (r1, r2) = parallel(combinar(izq, previo), combinar(der, previo))
+        r1 ++ r2
+      } else {
+        for (s1 <- xs; s2 <- previo; s = s1 ++ s2 if s.sliding(k).forall(w => previo.contains(w))) yield s
+      }
+
+    val previo = SC.toVector
+    combinar(previo, previo)
+  }
+  def reconstruirCadenaTurboMejoradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+    val SC0: Seq[Seq[Char]] = Seq(Seq())
+
+    def candidatas(k: Int): Seq[Seq[Char]] =
+      if (k <= 0) SC0
+      else if (k == 1) for (c <- alfabeto if o(Seq(c))) yield Seq(c)
+      else {
+        val previo = candidatas(k / 2)
+        for (s <- filtrarPar(umbral)(previo, k / 2) if o(s)) yield s
+      }
+
+    candidatas(n).headOption.getOrElse(Seq())
+  }
 }
